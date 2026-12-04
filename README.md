@@ -8,6 +8,8 @@ is benchmarked again with the same protocol, and the final model is validated on
 
 ## The loop
 
+![The TRIAGE loop: benchmark model, failure analysis, capability mapping, environments and train model, with held-out validation and a planned test outside the loop](plan_setup.png)
+
 | Step | What it does | Code |
 |---|---|---|
 | 1. Benchmark model | Qwen3-8B (vLLM on one H100, thinking on) plays GPQA Diamond (198 questions × 8 repeats) and TALES (122 games × 5 repeats) | `scripts/00_serve_qwen3_8b.sh`, `scripts/01_eval_gpqa.sh`, `scripts/01b_eval_tales.sh` |
