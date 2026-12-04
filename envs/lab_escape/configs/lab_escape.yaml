@@ -1,0 +1,67 @@
+# Lab Escape: a text adventure in which every locked door needs a calculation.
+# One resources server, two agents: whole episodes (measure) and one decision (train). See app.py.
+lab_escape:
+  resources_servers:
+    lab_escape:
+      allowed_agents: [gymnasium_agent, simple_agent]
+      entrypoint: app.py
+      domain: games
+      verified: false
+      description: Text adventure with scattered givens, rules found by testing a machine, a dial whose wrong values name the slip, and game-specific verbs
+      value: Train multi-step derivation that uses every given, and correction from the game's feedback
+      max_episode_steps: 60
+      step_reward: 0.2
+
+# Whole episodes: /reset and /step. For measuring.
+lab_escape_gymnasium_agent:
+  responses_api_agents:
+    gymnasium_agent:
+      entrypoint: app.py
+      resources_server:
+        type: resources_servers
+        name: lab_escape
+      model_server:
+        type: responses_api_models
+        name: policy_model
+      max_steps: 200            # the game ends an episode itself, at the row's max_episode_steps
+      datasets:
+      - name: example
+        type: example
+        jsonl_fpath: resources_servers/lab_escape/data/example.jsonl
+        num_repeats: 1
+        license: Apache 2.0
+
+# One decision: one model call, then /verify. For GRPO.
+lab_escape_simple_agent:
+  responses_api_agents:
+    simple_agent:
+      entrypoint: app.py
+      max_steps: 1
+      resources_server:
+        type: resources_servers
+        name: lab_escape
+      model_server:
+        type: responses_api_models
+        name: policy_model
+      datasets:
+      - name: example
+        type: example
+        jsonl_fpath: resources_servers/lab_escape/data/example_decisions.jsonl
+        num_repeats: 1
+        license: Apache 2.0
+
+lab_escape_environment_server:
+  environment_servers:
+    legacy_agent:
+      entrypoint: app.py
+      agent_server:
+        type: responses_api_agents
+        name: lab_escape_gymnasium_agent
+
+lab_escape_decision_environment_server:
+  environment_servers:
+    legacy_agent:
+      entrypoint: app.py
+      agent_server:
+        type: responses_api_agents
+        name: lab_escape_simple_agent
