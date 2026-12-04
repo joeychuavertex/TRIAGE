@@ -1,0 +1,9 @@
+results/
+data/
+env.yaml
+__pycache__/
+.pytest_cache/
+*.pyc
+ckpt/
+.DS_Store
+~$*
