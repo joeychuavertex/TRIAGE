@@ -1,6 +1,4 @@
 # TRIAGE
-Targeted Reinforcement from Identified fAilures via Generated Environments
-# TRIAGE
 
 **T**argeted **R**einforcement from **I**dentified f**A**ilures via **G**enerated **E**nvironments.
 
